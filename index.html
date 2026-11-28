@@ -228,22 +228,22 @@ papa:{
  name:"Dusi",
  doors:[1,4,7,10,13,16,20,22],
  questions:[
- {q:"SIMSON: Welcher Motortyp wird bei der klassischen S51 verwendet?",a:["Viertaktmotor","Zweitaktmotor","Wankelmotor","Dieselmotor"],correct:1},
- {q:"SIMSON: Welche Aufgabe hat der Vergaser?",a:["Er lädt die Batterie.","Er mischt Kraftstoff und Luft.","Er schaltet die Gänge.","Er kühlt das Getriebeöl."],correct:1},
- {q:"SIMSON: Was bedeutet die Bezeichnung M541?",a:["Ein Motor mit 5 Gängen und 41 PS","Ein Motor der M500-Baureihe mit 4 Gängen","Ein 41-cm³-Motor","Ein 5-Takt-Motor"],correct:1},
- {q:"SIMSON: Welche Aufgabe hat die Zündkerze?",a:["Sie entzündet das verdichtete Kraftstoff-Luft-Gemisch.","Sie pumpt Benzin in den Tank.","Sie schmiert die Kurbelwelle.","Sie regelt die Gangschaltung."],correct:0},
- {q:"SIMSON: Welches Bauteil überträgt die Kraft vom Motor zum Hinterrad?",a:["Lichtmaschine","Kette und Kettenräder","Zündspule","Lenkkopflager"],correct:1},
- {q:"SIMSON: In welcher Stadt befand sich das bekannte Simson-Werk?",a:["Suhl","Zwickau","Dresden","Potsdam"],correct:0},
- {q:"SIMSON: Welche Aufgabe hat die Kupplung?",a:["Sie trennt und verbindet den Kraftfluss zwischen Motor und Getriebe.","Sie steuert die Beleuchtung.","Sie misst die Geschwindigkeit.","Sie kühlt den Zylinder."],correct:0},
- {q:"SIMSON: Wie viele Gänge hat die originale S51 mit M541-Motor?",a:["2","3","4","5"],correct:2},
- {q:"SIMSON: Was bedeutet das Kürzel KR bei der KR51/1 Schwalbe?",a:["Kraftrad","Kleinroller","Kettenrad","Kleinrennmaschine"],correct:1},
- {q:"SIMSON: Welche Funktion hat die Lichtmaschine?",a:["Sie erzeugt elektrische Energie für elektrische Verbraucher und die Zündung.","Sie pumpt Öl in den Motor.","Sie regelt den Benzinfluss.","Sie kühlt den Vergaser."],correct:0},
- {q:"SIMSON: Was ist das Besondere am Gemischschmiersystem eines klassischen Zweitaktmotors?",a:["Das Öl wird dem Kraftstoff beigemischt.","Das Öl wird nur auf die Reifen gesprüht.","Der Motor braucht überhaupt kein Öl.","Das Öl wird im Kühler gespeichert."],correct:0},
- {q:"SIMSON: Welcher Hubraum ist für die klassische S51 typisch?",a:["50 cm³","80 cm³","125 cm³","250 cm³"],correct:0},
- {q:"SIMSON: Welche Aufgabe hat der Schwimmer im Vergaser?",a:["Er regelt den Kraftstoffstand in der Schwimmerkammer.","Er verstellt den Zündzeitpunkt.","Er öffnet den Auslass.","Er treibt die Kette an."],correct:0},
- {q:"SIMSON: Was kann ein zu fettes Kraftstoff-Luft-Gemisch verursachen?",a:["Unvollständige Verbrennung und erhöhten Kraftstoffverbrauch.","Eine höhere Batteriespannung.","Eine kürzere Übersetzung.","Eine stärkere Kette."],correct:0},
- {q:"SIMSON: Welche Aufgabe hat der Unterbrecherkontakt bei einer älteren Unterbrecherzündung?",a:["Er unterbricht den Primärstrom und löst dadurch den Zündfunken aus.","Er misst den Reifendruck.","Er steuert die Kupplung.","Er regelt den Benzinhahn."],correct:0},
- {q:"SIMSON: Warum ist die richtige Zündeinstellung wichtig?",a:["Damit der Zündfunke zum richtigen Zeitpunkt entsteht.","Damit die Kette nicht rostet.","Damit der Tank mehr Benzin fasst.","Damit die Reifen länger halten."],correct:0}
+ {q:"SIMSON / MOTOR: Beim M541 wird das Kraftstoff-Luft-Gemisch im Kurbelgehäuse vorverdichtet. Welche Aufgabe übernehmen dabei die Kurbelwangen und der darunter entstehende Raum?",a:["Sie verdrängen beim Aufwärts- und Abwärtslauf das Gemisch und unterstützen dadurch den Gaswechsel.","Sie erzeugen den Zündfunken direkt an der Zündkerze.","Sie steuern mechanisch die Ölpumpe des Getriebes.","Sie verändern automatisch den Zündzeitpunkt."],correct:0},
+ {q:"VERGASER: Der Motor läuft im Leerlauf unruhig, nimmt aber bei höherer Drehzahl relativ gut Gas an. Welcher Bereich des BVF-Vergasers ist bei der Fehlersuche besonders naheliegend?",a:["Die Hauptdüse allein, weil sie ausschließlich den Leerlauf regelt.","Das Leerlaufsystem einschließlich Leerlaufdüse und Einstellung.","Der Schwimmer ist grundsätzlich für den Zündzeitpunkt zuständig.","Die Nadeldüse übernimmt ausschließlich die Zündspannungsregelung."],correct:1},
+ {q:"VERGASER: Welche Aufgabe hat das Schwimmernadelventil im BVF-Vergaser?",a:["Es dosiert den Zündstrom abhängig von der Motordrehzahl.","Es hält den Kraftstoffstand konstant, indem es den Zulauf bei erreichtem Niveau schließt.","Es verändert die Übersetzung des Primärantriebs.","Es öffnet den Überströmkanal im Zylinder."],correct:1},
+ {q:"ZWEITAKTER: Was ist die typische Folge, wenn ein Überströmkanal oder der Auslass durch starke Ölkohle zugesetzt ist?",a:["Der Zündzeitpunkt wird automatisch früher gestellt.","Die Batterie lädt stärker.","Der Gaswechsel wird behindert und die Motorleistung kann deutlich sinken.","Die Kupplung trennt dadurch nicht mehr."],correct:2},
+ {q:"ZÜNDUNG: Bei einer klassischen Unterbrecherzündung hat der Kondensator eine wichtige Aufgabe. Welche?",a:["Er verhindert weitgehend starkes Kontaktfeuer am Unterbrecher und unterstützt den schnellen Zusammenbruch des Magnetfeldes.","Er speichert Kraftstoff für den nächsten Start.","Er regelt die Benzinmenge im Leerlauf.","Er erhöht mechanisch den Zündzeitpunkt bei hoher Drehzahl."],correct:0},
+ {q:"ZÜNDUNG: Der Unterbrecher öffnet deutlich zu früh gegenüber dem vorgeschriebenen Zündzeitpunkt. Was ist die passende Beschreibung?",a:["Die Zündung erfolgt zu spät.","Die Zündung erfolgt zu früh.","Die Zündung wird dadurch vollständig ausgeschaltet.","Die Zündung wird automatisch auf elektronische Zündung umgestellt."],correct:1},
+ {q:"FEHLERSUCHE: Der Motor dreht hoch, obwohl der Gasgriff bereits geschlossen ist, und die Drehzahl fällt nur langsam ab. Welche Ursache sollte man unter anderem prüfen?",a:["Eine zu große Kettenradschraube.","Einen möglichen Nebenluft-Eintritt oder eine zu hohe Leerlaufeinstellung.","Einen zu niedrigen Reifendruck am Vorderrad.","Eine zu stark gespannte Tachowelle."],correct:1},
+ {q:"KUPPLUNG: Was ist ein typisches Anzeichen dafür, dass die Kupplung nicht vollständig trennt?",a:["Der Motor lädt die Batterie nicht mehr.","Der Scheinwerfer leuchtet zu hell.","Bei gezogener Kupplung will das Fahrzeug weiterhin deutlich nach vorne ziehen oder der Gang lässt sich schwer einlegen.","Der Vergaser läuft grundsätzlich über."],correct:2},
+ {q:"GETRIEBE: Wie werden beim M541 die verschiedenen Gangstufen grundsätzlich geschaltet?",a:["Ein Schaltmechanismus bewegt Schaltgabeln, die verschiebbare Schaltelemente in die jeweilige Gangstellung bringen.","Der Vergaserschieber verschiebt die Zahnräder.","Die Kette wechselt automatisch zwischen vier Ritzeln.","Die Zündgrundplatte verschiebt die Getrieberäder."],correct:0},
+ {q:"KRAFTÜBERTRAGUNG: Welche Reihenfolge beschreibt den Kraftfluss vom Motor zum Hinterrad bei der S51 am treffendsten?",a:["Vergaser → Lichtmaschine → Vorderrad → Hinterrad.","Kurbelwelle → Primärtrieb → Kupplung/Getriebe → Kettenantrieb → Hinterrad.","Zündkerze → Tachometer → Kupplungszug → Hinterrad.","Schwimmer → Schaltwalze → Auspuff → Hinterrad."],correct:1},
+ {q:"SCHMIERUNG: Warum darf bei einem klassischen Simson-Zweitakter das Zweitaktöl nicht einfach weggelassen werden, wenn Kraftstoff getankt wird?",a:["Das Öl schmiert unter anderem Kurbeltrieb und Zylinder; ohne ausreichende Schmierung drohen schwere Motorschäden.","Das Öl wird ausschließlich für die Hupe benötigt.","Das Öl kühlt nur die Batterie und hat mit dem Motor nichts zu tun.","Das Öl sorgt dafür, dass die Gangschaltung elektrisch funktioniert."],correct:0},
+ {q:"MOTOR: Was kann ein verschlissener oder undichter Kolbenring-Satz typischerweise verursachen?",a:["Eine höhere Bordspannung.","Eine bessere Abdichtung des Brennraums.","Geringere Kompression, schlechteres Startverhalten und Leistungsverlust.","Eine automatische Erhöhung der Höchstgeschwindigkeit."],correct:2},
+ {q:"VERGASER: Welche Aussage zur Hauptdüse ist richtig?",a:["Sie beeinflusst vor allem die Kraftstoffdosierung im höheren Last- und Drehzahlbereich; die genaue Abstimmung hängt vom Vergasertyp und Motorzustand ab.","Sie stellt ausschließlich den Zündzeitpunkt ein.","Sie reguliert den Ölstand im Getriebe.","Sie steuert die Funktion des Unterbrecherkontakts."],correct:0},
+ {q:"FEHLERSUCHE: Eine S51 springt kalt schlecht an, läuft nach dem Start aber zunehmend besser. Welche Prüfung ist sinnvoll, bevor wahllos Teile getauscht werden?",a:["Nur den Reifendruck erhöhen.","Kraftstoffversorgung, Startvergaserfunktion, Zündkerzenzustand und Zündfunken systematisch prüfen.","Die Übersetzung ändern.","Den Auspuff absichtlich vollständig verschließen."],correct:1},
+ {q:"GETRIEBEÖL: Welche Aussage zur Ölversorgung des M541 ist richtig?",a:["Das Getriebe wird ausschließlich durch das Zweitaktöl im Kraftstoff geschmiert.","Das Getriebe benötigt kein Schmiermittel.","Das Getriebe hat einen separaten Benzintank.","Das Getriebe besitzt eine eigene Ölfüllung; der vorgeschriebene Öltyp und Füllstand müssen eingehalten werden."],correct:3},
+ {q:"DIAGNOSE: Nach einer Motorüberholung ist die Kompression deutlich zu niedrig. Welche Kombination ist als Ursache plausibel?",a:["Zu lockere Spiegel und ein verschmutzter Scheinwerfer.","Falscher Reifendruck und eine trockene Tachowelle.","Undichte Kolbenringe, beschädigte Zylinderlaufbahn oder eine undichte Zylinderkopfdichtung beziehungsweise Dichtfläche.","Eine zu kurze Kette und ein falsch eingestellter Bremshebel."],correct:2}
  ]},
 
 luni:{
@@ -296,6 +296,18 @@ if(person==="luna")person="luni";
 const mission=missions[person];
 let current=0,errors=0,answered=false;
 let codeAccepted=false;
+let answerPositions=[];
+let displayedCorrectIndex=-1;
+
+function createBalancedAnswerPositions(){
+ const positions=[];
+ for(let i=0;i<TOTAL;i++) positions.push(i%4);
+ for(let i=positions.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [positions[i],positions[j]]=[positions[j],positions[i]];
+ }
+ return positions;
+}
 
 const startScreen=document.getElementById("startScreen");
 const game=document.getElementById("game");
@@ -350,6 +362,7 @@ function startQuiz(){
  }
  startScreen.classList.add("hidden");
  finished.classList.add("hidden");
+ answerPositions=createBalancedAnswerPositions();
  document.getElementById("allDoors").innerHTML="";
  game.classList.remove("hidden");
  document.getElementById("quizWelcome").textContent="Viel Erfolg, "+mission.name+"! 🎄";
@@ -378,9 +391,26 @@ function renderQuestion(){
  const area=document.getElementById("answers");
  area.innerHTML="";
 
- item.a.forEach((answer,index)=>{
+ // Die korrekte Antwort bekommt eine ausgeglichene Zufallsposition:
+ // A, B, C und D kommen pro Quiz jeweils viermal vor.
+ const correctPosition=answerPositions[current] ?? Math.floor(Math.random()*4);
+ const shuffledAnswers=new Array(4);
+ shuffledAnswers[correctPosition]=item.a[item.correct];
+
+ const distractors=item.a.filter((answer,index)=>index!==item.correct);
+ for(let i=distractors.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [distractors[i],distractors[j]]=[distractors[j],distractors[i]];
+ }
+ let distractorIndex=0;
+ for(let i=0;i<4;i++){
+  if(i!==correctPosition) shuffledAnswers[i]=distractors[distractorIndex++];
+ }
+
+ displayedCorrectIndex=correctPosition;
+ shuffledAnswers.forEach((answer,index)=>{
   const button=document.createElement("button");
-  button.textContent=answer;
+  button.textContent=String.fromCharCode(65+index)+") "+answer;
   button.onclick=()=>checkAnswer(index,button);
   area.appendChild(button);
  });
@@ -393,7 +423,7 @@ function checkAnswer(index,selected){
  const buttons=document.querySelectorAll("#answers button");
  const feedback=document.getElementById("feedback");
 
- if(index===item.correct){
+ if(index===displayedCorrectIndex){
   answered=true;
   buttons.forEach(button=>button.disabled=true);
   feedback.textContent="🎉 Richtig! Weiter geht's!";
@@ -722,6 +752,8 @@ function playAgain(){
  errors=0;
  answered=false;
  codeAccepted=false;
+ answerPositions=[];
+ displayedCorrectIndex=-1;
  capturedPhotos=[];
  photoIndex=0;
 
