@@ -345,10 +345,13 @@ if(mission){
  document.getElementById("welcomeTitle").textContent="Willkommen, "+mission.name+"! 🎄";
  document.getElementById("welcomeText").textContent=
  "Deine persönliche Weihnachtsmission wartet! Beantworte 16 Fragen und sammle deine 8 geheimen Türnummern. Du hast maximal 7 Fehler!";
- loadProgress();
- if(current>0){
-  document.getElementById("startButton").textContent="🎁 Quiz fortsetzen";
- }
+
+ // Jeder Aufruf des persönlichen QR-Links beginnt bei Frage 1.
+ // Alte gespeicherte Fortschritte werden nicht mehr übernommen.
+ current=0;
+ errors=0;
+ localStorage.removeItem(storageKey());
+
 }else{
  document.getElementById("welcomeTitle").textContent="Willkommen!";
  document.getElementById("welcomeText").textContent="Bitte nutze deinen persönlichen QR-Code.";
