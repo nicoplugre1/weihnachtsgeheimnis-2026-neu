@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weihnachtsgeheimnis 2026</title>
-
 <style>
 *{box-sizing:border-box}
 body{
@@ -75,7 +74,6 @@ button{cursor:pointer}
 @media (max-width:720px){.qr-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <div class="snow" style="left:8%;animation-duration:12s">❄</div>
@@ -135,7 +133,7 @@ button{cursor:pointer}
  Mache nacheinander fünf Fotos. Fotografiere jeweils den Gegenstand,
  der angezeigt wird.
  </p>
- <h2 id="photoTask">1 von 5: Kugelschreiber</h2>
+ <h2 id="photoTask">1 von 5: Messer</h2>
  <p class="subtitle" id="photoHint"></p>
 
  <div class="camera-box">
@@ -146,10 +144,15 @@ button{cursor:pointer}
  <div class="camera-actions">
   <button id="cameraStartButton" class="start-button" onclick="startCamera()">📷 Kamera öffnen</button>
   <button id="captureButton" class="secondary-button hidden" onclick="takePhoto()">Foto aufnehmen</button>
+  <button id="finishPhotoButton" class="start-button hidden" onclick="finishPhotoChallenge()">Weiter zum Code</button>
  </div>
 
  <p class="subtitle" id="cameraStatus" aria-live="polite">
  Die Kamera wird erst geöffnet, wenn du auf „Kamera öffnen“ drückst.
+ </p>
+ <p class="subtitle">
+ Beim Messer bitte nur ein bereits sicher abgelegtes Messer fotografieren.
+ Nicht anfassen oder bewegen. Falls nötig, einen Erwachsenen fragen.
  </p>
  <div id="photoPreview"></div>
 </div>
@@ -157,7 +160,7 @@ button{cursor:pointer}
 <div id="codeGate" class="hidden">
  <div class="tree">🔐</div>
  <h1>Fast geschafft!</h1>
- <p class="subtitle" id="gateMessage"></p>
+ <p class="subtitle" id="gateMessage">Gehe jetzt zu Nico und hole dir deinen geheimen Code.</p>
  <input id="secretCode" class="code-input" type="password" inputmode="numeric"
   maxlength="4" placeholder="••••" autocomplete="off">
  <button class="start-button" onclick="checkSecretCode()">Code bestätigen</button>
@@ -169,7 +172,7 @@ button{cursor:pointer}
  <h1>Mamis Stein-Suche</h1>
  <p class="subtitle" id="mamaHint"></p>
  <p class="subtitle" id="mamaProgress">Stein 1 von 4</p>
- <button class="start-button" onclick="mamaFoundStone()">Stein gefunden!</button>
+ <button class="start-button" id="mamaFoundButton" onclick="mamaFoundStone()">Stein gefunden!</button>
 </div>
 
 <div id="luniChallenge" class="hidden">
@@ -201,7 +204,7 @@ button{cursor:pointer}
 const missions={
 mama:{
  name:"Mami",
- doors:[19,3,16,8,24,12,5,21],
+ doors:[2,6,8,11,14,17,19,23],
  questions:[
  {q:"MATHE: Ein Artikel kostet 240 €. Zuerst gibt es 15 % Rabatt, danach nochmals 20 % auf den reduzierten Preis. Wie viel kostet er am Ende?",a:["163,20 €","168 €","172,80 €","180 €"],correct:0},
  {q:"MATHE: Löse die Gleichung: 3(2x − 4) = 2x + 12",a:["x = 4","x = 5","x = 6","x = 8"],correct:2},
@@ -223,7 +226,7 @@ mama:{
 
 papa:{
  name:"Dusi",
- doors:[7,22,2,15,10,23,4,18],
+ doors:[1,4,7,10,13,16,20,22],
  questions:[
  {q:"SIMSON: Welcher Motortyp wird bei der klassischen S51 verwendet?",a:["Viertaktmotor","Zweitaktmotor","Wankelmotor","Dieselmotor"],correct:1},
  {q:"SIMSON: Welche Aufgabe hat der Vergaser?",a:["Er lädt die Batterie.","Er mischt Kraftstoff und Luft.","Er schaltet die Gänge.","Er kühlt das Getriebeöl."],correct:1},
@@ -245,7 +248,7 @@ papa:{
 
 luni:{
  name:"Luni",
- doors:[13,1,20,6,17,9,14,11],
+ doors:[3,5,9,12,15,18,21,24],
  questions:[
  {q:"FAHRSCHULE: Du kommst an eine Kreuzung ohne Verkehrszeichen. Von rechts kommt ein Auto. Was gilt grundsätzlich?",a:["Du hast Vorfahrt.","Rechts vor links.","Das größere Fahrzeug hat Vorfahrt.","Wer zuerst hupt, darf fahren."],correct:1},
  {q:"FAHRSCHULE: Was bedeutet ein rundes blaues Verkehrszeichen mit weißem Pfeil nach rechts?",a:["Rechts abbiegen ist verboten.","Vorgeschriebene Fahrtrichtung rechts.","Einbahnstraße endet.","Achtung, Kurve."],correct:1},
@@ -266,69 +269,57 @@ luni:{
  ]}
 };
 
-// QR-Codes zeigen auf das neue Repository.
-const baseUrl='https://nicoplugre1.github.io/weihnachtsgeheimnis-2026-neu/';
-const qrBase='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=';
+const baseUrl = 'https://nicoplugre1.github.io/weihnachtsgeheimnis-2026-neu/';
+const qrBase = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=';
 
-const qrLinks={
- mama:`${baseUrl}?mission=mama`,
- luna:`${baseUrl}?mission=luni`,
- papa:`${baseUrl}?mission=papa`
+const qrLinks = {
+ mama: `${baseUrl}?mission=mama`,
+ luna: `${baseUrl}?mission=luni`,
+ papa: `${baseUrl}?mission=papa`
 };
 
-['mama','luna','papa'].forEach(personName=>{
- const id='qr'+personName.charAt(0).toUpperCase()+personName.slice(1);
- const img=document.getElementById(id);
- if(img)img.src=qrBase+encodeURIComponent(qrLinks[personName]);
+['mama','luna','papa'].forEach(personName => {
+ const img = document.getElementById('qr' + personName.charAt(0).toUpperCase() + personName.slice(1));
+ if(img) img.src = qrBase + encodeURIComponent(qrLinks[personName]);
 });
 
 const TOTAL=16;
 const MAX_ERRORS=7;
+const SECRET_CODE="5555";
 
 const params=new URLSearchParams(location.search);
 let person=(params.get("mission")||"").trim().toLowerCase();
-
 if(person==="mami")person="mama";
 if(person==="dusi")person="papa";
 if(person==="luna")person="luni";
 
 const mission=missions[person];
-
-let current=0;
-let errors=0;
-let answered=false;
+let current=0,errors=0,answered=false;
+let codeAccepted=false;
 
 const startScreen=document.getElementById("startScreen");
 const game=document.getElementById("game");
 const finished=document.getElementById("finished");
 
-// Neue Versionsnummer: alter Quiz-Fortschritt wird zurückgesetzt.
 function storageKey(){
- return "weihnachtsgeheimnis_2026_version_22_"+person;
+ return "weihnachtsgeheimnis_2026_version_20_"+person;
 }
 
 function saveProgress(){
- try{
-  localStorage.setItem(storageKey(),JSON.stringify({
-   current:current,
-   errors:errors
-  }));
- }catch(e){
-  console.warn("Fortschritt konnte nicht gespeichert werden.",e);
- }
+ localStorage.setItem(storageKey(),JSON.stringify({
+  current:current,
+  errors:errors
+ }));
 }
 
 function loadProgress(){
  try{
   const saved=JSON.parse(localStorage.getItem(storageKey()));
-
   if(saved &&
      Number.isInteger(saved.current) &&
      Number.isInteger(saved.errors) &&
-     saved.current>=0 &&
-     saved.current<=TOTAL &&
-     saved.errors>=0 &&
-     saved.errors<MAX_ERRORS){
+     saved.current>=0 && saved.current<TOTAL &&
+     saved.errors>=0 && saved.errors<MAX_ERRORS){
     current=saved.current;
     errors=saved.errors;
   }
@@ -339,21 +330,16 @@ function loadProgress(){
 }
 
 if(mission){
- document.getElementById("welcomeTitle").textContent=
-  "Willkommen, "+mission.name+"! 🎄";
-
+ document.getElementById("welcomeTitle").textContent="Willkommen, "+mission.name+"! 🎄";
  document.getElementById("welcomeText").textContent=
-  "Deine persönliche Weihnachtsmission wartet! Beantworte 16 Fragen und sammle deine 8 geheimen Türnummern. Du hast maximal 7 Fehler!";
-
+ "Deine persönliche Weihnachtsmission wartet! Beantworte 16 Fragen und sammle deine 8 geheimen Türnummern. Du hast maximal 7 Fehler!";
  loadProgress();
-
  if(current>0){
   document.getElementById("startButton").textContent="🎁 Quiz fortsetzen";
  }
 }else{
  document.getElementById("welcomeTitle").textContent="Willkommen!";
- document.getElementById("welcomeText").textContent=
-  "Bitte nutze deinen persönlichen QR-Code.";
+ document.getElementById("welcomeText").textContent="Bitte nutze deinen persönlichen QR-Code.";
  document.getElementById("startButton").classList.add("hidden");
 }
 
@@ -362,45 +348,29 @@ function startQuiz(){
   alert("Person nicht erkannt. Bitte kontrolliere den QR-Code-Link.");
   return;
  }
-
  startScreen.classList.add("hidden");
  finished.classList.add("hidden");
  document.getElementById("allDoors").innerHTML="";
-
- if(current>=TOTAL){
-  startPersonalChallenge();
-  return;
- }
-
  game.classList.remove("hidden");
-
- document.getElementById("quizWelcome").textContent=
-  "Viel Erfolg, "+mission.name+"! 🎄";
-
+ document.getElementById("quizWelcome").textContent="Viel Erfolg, "+mission.name+"! 🎄";
  renderQuestion();
 }
 
 function updateStats(){
  document.getElementById("counter").textContent=
-  "Frage "+Math.min(current+1,TOTAL)+" von "+TOTAL;
-
+ "Frage "+Math.min(current+1,TOTAL)+" von "+TOTAL;
  document.getElementById("errors").textContent=
-  "Fehler: "+errors+" / "+MAX_ERRORS;
-
+ "Fehler: "+errors+" / "+MAX_ERRORS;
  document.getElementById("progressBar").style.width=
-  (Math.min(current,TOTAL)/TOTAL*100)+"%";
+ (Math.min(current,TOTAL)/TOTAL*100)+"%";
 }
 
 function renderQuestion(){
  answered=false;
-
  finished.classList.add("hidden");
  document.getElementById("allDoors").innerHTML="";
-
  const item=mission.questions[current];
-
  updateStats();
-
  document.getElementById("question").textContent=item.q;
  document.getElementById("feedback").textContent="";
  document.getElementById("nextButton").classList.add("hidden");
@@ -425,28 +395,12 @@ function checkAnswer(index,selected){
 
  if(index===item.correct){
   answered=true;
-
   buttons.forEach(button=>button.disabled=true);
-
+  feedback.textContent="🎉 Richtig! Weiter geht's!";
   current++;
   saveProgress();
   updateStats();
-
-  if(current>=TOTAL){
-   document.getElementById("nextButton").classList.add("hidden");
-
-   feedback.textContent=
-    "🎉 Alle 16 Fragen richtig beantwortet! Deine nächste Challenge startet jetzt!";
-
-   setTimeout(()=>{
-    startPersonalChallenge();
-   },900);
-
-  }else{
-   feedback.textContent="🎉 Richtig! Weiter geht's!";
-   document.getElementById("nextButton").classList.remove("hidden");
-  }
-
+  document.getElementById("nextButton").classList.remove("hidden");
   return;
  }
 
@@ -456,73 +410,41 @@ function checkAnswer(index,selected){
   current=0;
   errors=0;
   answered=false;
-
-  try{
-   localStorage.removeItem(storageKey());
-  }catch(e){}
-
+  localStorage.removeItem(storageKey());
   saveProgress();
   renderQuestion();
-
   feedback.innerHTML=
-   '<span class="errorText">🚨 7 Fehler erreicht! Alles wurde zurückgesetzt. Du musst wieder bei Frage 1 anfangen!</span>';
-
+  '<span class="errorText">🚨 7 Fehler erreicht! Alles wurde zurückgesetzt. Du musst wieder bei Frage 1 anfangen!</span>';
   return;
  }
 
  saveProgress();
  updateStats();
-
  feedback.innerHTML=
-  '<span class="errorText">❌ Leider falsch! Versuch es noch einmal.</span><br>'+
-  "Du hast "+errors+" von 7 Fehlern.";
-
+ '<span class="errorText">❌ Leider falsch! Versuch es noch einmal.</span><br>'+
+ "Du hast "+errors+" von 7 Fehlern.";
  selected.disabled=true;
 }
 
 function nextQuestion(){
  if(current>=TOTAL){
-  startPersonalChallenge();
+  if(person==="papa") startPhotoChallenge();
+  else if(person==="mama") startMamaChallenge();
+  else if(person==="luni") startLuniChallenge();
  }else{
   renderQuestion();
  }
 }
 
-// Startet automatisch die passende Challenge.
-function startPersonalChallenge(){
- game.classList.add("hidden");
- startScreen.classList.add("hidden");
-
- if(person==="papa"){
-  startPhotoChallenge();
- }else if(person==="mama"){
-  startMamaChallenge();
- }else if(person==="luni"){
-  startLuniChallenge();
- }else{
-  alert("Person nicht erkannt.");
- }
-}
-
-// =================================
-// PAPAS FOTO-CHALLENGE
-// =================================
-
-const photoTasks=[
- "Kugelschreiber",
- "Simson",
- "Laptop",
- "Schrank",
- "Klobürste"
-];
-
+// Papas Foto-Challenge
+const photoTasks=["Messer","Simson","Laptop","Schrank","Klobürste"];
 let photoIndex=0;
 let photoStream=null;
 let capturedPhotos=[];
 
 function startPhotoChallenge(){
  game.classList.add("hidden");
- finished.classList.add("hidden");
+ document.getElementById("finished").classList.add("hidden");
  document.getElementById("codeGate").classList.add("hidden");
  document.getElementById("photoChallenge").classList.remove("hidden");
 
@@ -530,36 +452,34 @@ function startPhotoChallenge(){
  capturedPhotos=[];
 
  document.getElementById("photoPreview").innerHTML="";
-
- const video=document.getElementById("cameraVideo");
- video.classList.remove("hidden");
- video.srcObject=null;
+ document.getElementById("cameraVideo").classList.remove("hidden");
+ document.getElementById("cameraVideo").srcObject=null;
 
  document.getElementById("cameraStartButton").classList.remove("hidden");
  document.getElementById("captureButton").classList.add("hidden");
+ document.getElementById("finishPhotoButton").classList.add("hidden");
 
  document.getElementById("cameraStatus").textContent=
-  "Erlaube den Kamerazugriff, wenn dein Browser danach fragt.";
+ "Erlaube den Kamerazugriff, wenn dein Browser danach fragt.";
 
  updatePhotoTask();
 }
 
 function updatePhotoTask(){
  document.getElementById("photoTask").textContent=
-  (photoIndex+1)+" von 5: "+photoTasks[photoIndex];
+ (photoIndex+1)+" von 5: "+photoTasks[photoIndex];
 
  document.getElementById("photoHint").textContent=
-  "Richte die Kamera auf: "+photoTasks[photoIndex]+
-  ". Dann drücke auf „Foto aufnehmen“.";
+ "Richte die Kamera auf: "+photoTasks[photoIndex]+
+ ". Dann drücke auf „Foto aufnehmen“.";
 }
 
 async function startCamera(){
  const status=document.getElementById("cameraStatus");
 
- if(!navigator.mediaDevices ||
-    !navigator.mediaDevices.getUserMedia){
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
   status.textContent=
-   "Die Kamera funktioniert nur über HTTPS. Öffne die Webseite über ihre GitHub-Pages-Adresse.";
+  "Die Kamera funktioniert nur über HTTPS. Öffne die Webseite über ihre GitHub-Pages-Adresse.";
   return;
  }
 
@@ -571,18 +491,16 @@ async function startCamera(){
 
   const video=document.getElementById("cameraVideo");
   video.srcObject=photoStream;
-
   await video.play();
 
   document.getElementById("cameraStartButton").classList.add("hidden");
   document.getElementById("captureButton").classList.remove("hidden");
 
-  status.textContent=
-   "Kamera ist bereit. Mache das Foto für den angezeigten Gegenstand.";
+  status.textContent="Kamera ist bereit. Mache das Foto für den angezeigten Gegenstand.";
 
  }catch(error){
   status.textContent=
-   "Kamera konnte nicht geöffnet werden. Bitte erlaube den Kamerazugriff in deinem Browser und versuche es erneut.";
+  "Kamera konnte nicht geöffnet werden. Bitte erlaube den Kamerazugriff in deinem Browser und versuche es erneut.";
  }
 }
 
@@ -591,7 +509,7 @@ function takePhoto(){
 
  if(!photoStream || !video.videoWidth){
   document.getElementById("cameraStatus").textContent=
-   "Die Kamera ist noch nicht bereit. Bitte kurz warten.";
+  "Die Kamera ist noch nicht bereit. Bitte kurz warten.";
   return;
  }
 
@@ -622,29 +540,23 @@ function takePhoto(){
 
  if(photoIndex<photoTasks.length){
   updatePhotoTask();
-
   document.getElementById("cameraStatus").textContent=
-   "Foto gespeichert! Weiter geht's.";
-
+  "Foto gespeichert! Weiter geht's.";
  }else{
   stopCamera();
 
   document.getElementById("cameraVideo").classList.add("hidden");
   document.getElementById("captureButton").classList.add("hidden");
+  document.getElementById("finishPhotoButton").classList.remove("hidden");
 
   document.getElementById("photoTask").textContent=
-   "Alle 5 Fotos sind fertig! 🎉";
+  "Alle 5 Fotos sind fertig! 🎉";
 
   document.getElementById("photoHint").textContent=
-   "Du hast die Foto-Challenge geschafft!";
+  "Du hast die Foto-Challenge geschafft.";
 
   document.getElementById("cameraStatus").textContent=
-   "Super! Deine Türnummern werden jetzt angezeigt.";
-
-  setTimeout(()=>{
-   document.getElementById("photoChallenge").classList.add("hidden");
-   showFinal();
-  },1000);
+  "Die Fotos bleiben nur vorübergehend auf diesem Gerät und werden nicht hochgeladen.";
  }
 }
 
@@ -655,85 +567,63 @@ function stopCamera(){
  }
 }
 
-// =================================
-// MAMIS STEIN-SUCHE
-// =================================
-
+// Mamis Stein-Suche: Die vier Steine liegen an den angegebenen Orten.
 const mamaHints=[
  "Stein 1: Suche beim Bett.",
  "Stein 2: Suche beim Stuhl.",
  "Stein 3: Suche in der Küche.",
  "Stein 4: Suche im Bad."
 ];
-
 let mamaStoneIndex=0;
 let mamaChallengeComplete=false;
 
 function startMamaChallenge(){
  mamaChallengeComplete=false;
- mamaStoneIndex=0;
-
+ game.classList.add("hidden");
  document.getElementById("mamaChallenge").classList.remove("hidden");
- document.getElementById("game").classList.add("hidden");
-
+ mamaStoneIndex=0;
  updateMamaHint();
 }
 
 function updateMamaHint(){
- document.getElementById("mamaHint").textContent=
-  mamaHints[mamaStoneIndex];
-
+ document.getElementById("mamaHint").textContent=mamaHints[mamaStoneIndex];
  document.getElementById("mamaProgress").textContent=
   "Stein "+(mamaStoneIndex+1)+" von 4";
 }
 
 function mamaFoundStone(){
  mamaStoneIndex++;
-
  if(mamaStoneIndex<mamaHints.length){
   updateMamaHint();
  }else{
   mamaChallengeComplete=true;
-
   document.getElementById("mamaChallenge").classList.add("hidden");
-
-  openCodeGate(
-   "Du hast alle vier Steine gefunden! Gib jetzt den vollen Code ein."
-  );
+  openCodeGate("Du hast alle vier Steine gefunden! Gehe jetzt zu Nico und hole dir den Code 4444.");
  }
 }
 
-// =================================
-// LUNIS DETEKTIV-CHALLENGE
-// =================================
-
+// Lunis Detektiv-Challenge: Jeder gefundene Zettel enthält die Ziffer 3.
 const luniHints=[
  "Suche den ersten Zettel im Bad. Gib die Ziffer vom Zettel ein.",
  "Richtig! Suche jetzt den nächsten Zettel beim 8er-Ballon.",
  "Sehr gut! Suche jetzt den nächsten Zettel beim Fernseher.",
  "Fast geschafft! Suche den letzten Zettel bei der Waschmaschine."
 ];
-
 let luniDigitIndex=0;
 let luniChallengeComplete=false;
 
 function startLuniChallenge(){
  luniChallengeComplete=false;
- luniDigitIndex=0;
-
- document.getElementById("game").classList.add("hidden");
+ game.classList.add("hidden");
  document.getElementById("luniChallenge").classList.remove("hidden");
-
+ luniDigitIndex=0;
  document.getElementById("luniDigit").value="";
  document.getElementById("luniFeedback").textContent="";
-
  updateLuniHint();
 }
 
 function updateLuniHint(){
- document.getElementById("luniHint").textContent=
-  luniHints[luniDigitIndex];
-
+ document.getElementById("luniHint").textContent=luniHints[luniDigitIndex];
  document.getElementById("luniProgress").textContent=
   "Ziffer "+(luniDigitIndex+1)+" von 4";
 }
@@ -741,69 +631,54 @@ function updateLuniHint(){
 function checkLuniDigit(){
  const input=document.getElementById("luniDigit");
  const feedback=document.getElementById("luniFeedback");
-
  if(input.value==="3"){
   luniDigitIndex++;
   input.value="";
-
   feedback.textContent="✓ Richtig!";
-
   if(luniDigitIndex<4){
    updateLuniHint();
   }else{
    luniChallengeComplete=true;
-
    document.getElementById("luniChallenge").classList.add("hidden");
-
-   openCodeGate(
-    "Du hast 3333 zusammengesetzt! Gehe jetzt zu Nico und gib den Code 3333 ein."
-   );
+   openCodeGate("Du hast 3333 zusammengesetzt! Gehe jetzt zu Nico und gib den Code 3333 ein.");
   }
-
  }else{
-  feedback.innerHTML=
-   '<span class="errorText">❌ Falsche Ziffer. Schau noch einmal auf den Zettel!</span>';
-
+  feedback.innerHTML='<span class="errorText">❌ Falsche Ziffer. Schau noch einmal auf den Zettel!</span>';
   input.value="";
  }
 }
 
 document.getElementById("luniDigit").addEventListener("keydown",function(event){
- if(event.key==="Enter"){
-  checkLuniDigit();
- }
+ if(event.key==="Enter") checkLuniDigit();
 });
 
-// =================================
-// CODE FÜR MAMA UND LUNI
-// =================================
-
 function openCodeGate(message){
+ codeAccepted=false;
  document.getElementById("gateMessage").textContent=message;
  document.getElementById("codeGate").classList.remove("hidden");
  document.getElementById("secretCode").value="";
  document.getElementById("codeFeedback").textContent="";
 }
 
+function finishPhotoChallenge(){
+ if(capturedPhotos.length!==5)return;
+
+ document.getElementById("photoChallenge").classList.add("hidden");
+ openCodeGate("Du hast alle fünf Fotos gemacht! Gehe jetzt zu Nico und hole dir den Code 5555.");
+}
+
 function checkSecretCode(){
  const enteredCode=document.getElementById("secretCode").value;
  const feedback=document.getElementById("codeFeedback");
+ const correctCode=person==="papa"?"5555":person==="mama"?"4444":"3333";
 
- let correctCode="";
-
- if(person==="mama"){
-  correctCode="4444";
- }else if(person==="luni"){
-  correctCode="3333";
- }
-
- if(correctCode!=="" && enteredCode===correctCode){
+ if(enteredCode===correctCode){
+  codeAccepted=true;
   document.getElementById("codeGate").classList.add("hidden");
   showFinal();
  }else{
   feedback.innerHTML=
-   '<span class="errorText">❌ Das ist leider nicht der richtige Code. Schau noch einmal nach!</span>';
-
+  '<span class="errorText">❌ Das ist leider nicht der richtige Code. Frage Nico noch einmal!</span>';
   document.getElementById("secretCode").value="";
  }
 }
@@ -814,54 +689,31 @@ document.getElementById("secretCode").addEventListener("keydown",function(event)
  }
 });
 
-// =================================
-// TÜERNUMMERN ANZEIGEN
-// =================================
-
 function showFinal(){
- if(!mission || current!==TOTAL || errors>=MAX_ERRORS){
-  return;
- }
+ if(!mission || current!==TOTAL || errors>=MAX_ERRORS || !codeAccepted)return;
 
- if(person==="papa" && capturedPhotos.length!==5){
-  return;
- }
-
- if(person==="mama" && !mamaChallengeComplete){
-  return;
- }
-
- if(person==="luni" && !luniChallengeComplete){
-  return;
- }
+ if(person==="papa" && capturedPhotos.length!==photoTasks.length)return;
+ if(person==="mama" && !mamaChallengeComplete)return;
+ if(person==="luni" && !luniChallengeComplete)return;
 
  game.classList.add("hidden");
  document.getElementById("photoChallenge").classList.add("hidden");
  document.getElementById("codeGate").classList.add("hidden");
- document.getElementById("mamaChallenge").classList.add("hidden");
- document.getElementById("luniChallenge").classList.add("hidden");
-
  finished.classList.remove("hidden");
 
  document.getElementById("finalErrors").textContent=
-  "Deine Fehlerzahl: "+errors+" von 7";
+ "Deine Fehlerzahl: "+errors+" von 7";
 
  const area=document.getElementById("allDoors");
  area.innerHTML="";
 
  mission.doors.forEach(number=>{
   const door=document.createElement("span");
-
   door.className="door";
   door.textContent=number;
-
   area.appendChild(door);
  });
 }
-
-// =================================
-// NOCH EINMAL SPIELEN
-// =================================
 
 function playAgain(){
  stopCamera();
@@ -869,15 +721,9 @@ function playAgain(){
  current=0;
  errors=0;
  answered=false;
-
+ codeAccepted=false;
  capturedPhotos=[];
  photoIndex=0;
-
- mamaStoneIndex=0;
- luniDigitIndex=0;
-
- mamaChallengeComplete=false;
- luniChallengeComplete=false;
 
  saveProgress();
 
@@ -886,15 +732,12 @@ function playAgain(){
  document.getElementById("codeGate").classList.add("hidden");
  document.getElementById("mamaChallenge").classList.add("hidden");
  document.getElementById("luniChallenge").classList.add("hidden");
-
+ mamaChallengeComplete=false;
+ luniChallengeComplete=false;
  startScreen.classList.remove("hidden");
 
- document.getElementById("startButton").textContent=
-  "🎁 Quiz starten";
-
- document.getElementById("allDoors").innerHTML="";
+ document.getElementById("startButton").textContent="🎁 Quiz starten";
 }
-
 </script>
 </body>
 </html>
